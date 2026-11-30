@@ -199,9 +199,9 @@ export default function Hero({ data, onHireClick }) {
           </div>
 
           {/* Right 3 Skill Pills */}
-          <div className="mt-7 lg:mt-0 w-full flex justify-center">
+          {/* <div className="mt-7 lg:mt-0 w-full flex justify-center">
             <SkillPills skills={rightSkills} />
-          </div>
+          </div> */}
         </div>
 
         {/* Mobile/Tablet Social Links Row */}

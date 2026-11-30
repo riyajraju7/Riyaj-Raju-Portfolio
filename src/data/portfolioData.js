@@ -152,4 +152,18 @@ export const portfolioData = {
     portraitImage: "./assets/images/about-portrait.png",
     portraitAlt: "Riyaj Uddin Raju Portrait",
   },
+
+  // ==========================================
+  // FOOTER SECTION
+  // ==========================================
+  footerSection: {
+    statusText: "Available for Freelance & Collaborations",
+    headlineStart: "Let's Create",
+    headlineAccent: "Something",
+    headlineEnd: "Striking.",
+    subtitle: "Brand identity, illustration & motion design crafted with clarity and intention.",
+    primaryCtaText: "Get in Touch",
+    secondaryCtaText: "View Portfolio",
+    copyrightName: "Riyaj Uddin Raju",
+  },
 };

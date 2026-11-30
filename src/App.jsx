@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import ServicesSection from './components/ServicesSection';
 import SectionDivider from './components/SectionDivider';
 import AboutSection from './components/AboutSection';
+import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 
 export default function App() {
@@ -44,6 +45,15 @@ export default function App() {
           data={portfolioData.aboutSection}
         />
       </main>
+
+      {/* Modern Minimal Footer */}
+      <Footer
+        data={portfolioData.footerSection}
+        navigation={portfolioData.navigation}
+        socials={portfolioData.personal.socials}
+        portfolioLink={portfolioData.cta.portfolioLink}
+        onContactClick={handleContactClick}
+      />
 
       {/* Contact & Hire Modal */}
       <ContactModal 
