@@ -18,21 +18,21 @@ export default function App() {
   return (
     <div className="portfolio-app-root min-h-screen flex flex-col relative bg-[#f2f2f2] text-[#121214] font-sans">
       {/* Floating Capsule Header */}
-      <Navbar 
-        navigation={portfolioData.navigation} 
-        onContactClick={handleContactClick} 
+      <Navbar
+        navigation={portfolioData.navigation}
+        onContactClick={handleContactClick}
       />
 
       {/* Main Pages Content */}
       <main>
         {/* Page 1: Hero Section */}
-        <Hero 
-          data={portfolioData} 
+        <Hero
+          data={portfolioData}
           onHireClick={handleContactClick}
         />
 
         {/* Page 2: Services / Specialization Section */}
-        <ServicesSection 
+        <ServicesSection
           data={portfolioData.servicesSection}
           onServiceAction={handleContactClick}
         />
@@ -41,7 +41,7 @@ export default function App() {
         <SectionDivider />
 
         {/* Page 3: About Me Section */}
-        <AboutSection 
+        <AboutSection
           data={portfolioData.aboutSection}
         />
       </main>
@@ -56,9 +56,9 @@ export default function App() {
       />
 
       {/* Contact & Hire Modal */}
-      <ContactModal 
-        isOpen={modalOpen} 
-        onClose={() => setModalOpen(false)} 
+      <ContactModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
       />
     </div>
   );

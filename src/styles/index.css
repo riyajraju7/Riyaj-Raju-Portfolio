@@ -67,6 +67,7 @@
    3. BASE RESETS
    -------------------------------------------------------------------------- */
 @layer base {
+
   *,
   *::before,
   *::after {
@@ -95,6 +96,7 @@
    4. TAILWIND COMPONENT STYLES
    -------------------------------------------------------------------------- */
 @layer components {
+
   /* App Root */
   .portfolio-app-root {
     min-height: 100vh;
@@ -181,12 +183,10 @@
 
   /* Interactive Cursor Spotlight & Parallax Layers */
   .interactive-spotlight {
-    background: radial-gradient(
-      520px circle at var(--mx, 50%) var(--my, 45%),
-      rgba(255, 75, 30, 0.15),
-      rgba(255, 75, 30, 0.05) 42%,
-      transparent 72%
-    );
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 45%),
+        rgba(255, 75, 30, 0.15),
+        rgba(255, 75, 30, 0.05) 42%,
+        transparent 72%);
     transition: opacity 0.35s ease;
   }
 
@@ -245,6 +245,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -256,6 +257,7 @@
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -267,6 +269,7 @@
     opacity: 0;
     transform: translateX(-24px);
   }
+
   100% {
     opacity: 1;
     transform: translateX(0);
@@ -278,6 +281,7 @@
     opacity: 0;
     transform: translateX(24px);
   }
+
   100% {
     opacity: 1;
     transform: translateX(0);
@@ -289,6 +293,7 @@
     opacity: 0;
     transform: translateY(18px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -300,6 +305,7 @@
     opacity: 0;
     transform: translateY(28px) scale(0.97);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -311,6 +317,7 @@
     opacity: 0;
     transform: translateX(-50%) translateY(22px) scale(0.9);
   }
+
   100% {
     opacity: 1;
     transform: translateX(-50%) translateY(0) scale(1);
@@ -321,6 +328,7 @@
   0% {
     opacity: 0.88;
   }
+
   100% {
     opacity: 1;
   }
@@ -330,6 +338,7 @@
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-33.333333%);
   }
@@ -339,6 +348,7 @@
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
@@ -349,6 +359,7 @@
     opacity: 0;
     transform: scale(0.92) translateY(16px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -356,18 +367,24 @@
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(8px, -16px, 0) rotate(6deg);
   }
 }
 
 @keyframes floatReverse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(-10px, 14px, 0) rotate(-7deg);
   }
@@ -377,6 +394,7 @@
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -386,16 +404,20 @@
   0% {
     transform: rotate(360deg);
   }
+
   100% {
     transform: rotate(0deg);
   }
 }
 
 @keyframes pulseSoft {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.45;
     transform: scale(0.96);
   }
+
   50% {
     opacity: 0.95;
     transform: scale(1.06);
@@ -406,6 +428,7 @@
   0% {
     stroke-dashoffset: 0;
   }
+
   100% {
     stroke-dashoffset: -120;
   }
@@ -416,9 +439,12 @@
     transform: translateX(110%);
     opacity: 0;
   }
-  20%, 80% {
+
+  20%,
+  80% {
     opacity: 1;
   }
+
   100% {
     transform: translateX(-110%);
     opacity: 0;
@@ -430,9 +456,12 @@
     transform: translateX(-110%);
     opacity: 0;
   }
-  20%, 80% {
+
+  20%,
+  80% {
     opacity: 1;
   }
+
   100% {
     transform: translateX(110%);
     opacity: 0;
@@ -440,6 +469,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-floatSlow,
   .animate-floatReverse,
   .animate-spinSlow,

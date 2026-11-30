@@ -37,11 +37,11 @@ export default function ContactModal({ isOpen, onClose }) {
           <form className="modal-form flex flex-col gap-[1.2rem]" onSubmit={handleSubmit}>
             <div className="form-field flex flex-col gap-1">
               <label htmlFor="contact-name" className="text-[0.78rem] font-bold uppercase tracking-[0.05em] text-[#4a4a52]">Your Name</label>
-              <input 
-                id="contact-name" 
-                type="text" 
-                placeholder="Alex Morgan" 
-                required 
+              <input
+                id="contact-name"
+                type="text"
+                placeholder="Alex Morgan"
+                required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 className="py-[0.85rem] px-4 border border-[#d4d4d8] rounded-xl font-inherit text-[0.95rem] bg-[#fafafa] transition-all duration-200 focus:outline-none focus:border-[#ff4b1e] focus:bg-white focus:ring-[3px] focus:ring-[#ff4b1e]/12"
@@ -50,11 +50,11 @@ export default function ContactModal({ isOpen, onClose }) {
 
             <div className="form-field flex flex-col gap-1">
               <label htmlFor="contact-email" className="text-[0.78rem] font-bold uppercase tracking-[0.05em] text-[#4a4a52]">Email Address</label>
-              <input 
-                id="contact-email" 
-                type="email" 
-                placeholder="alex@company.com" 
-                required 
+              <input
+                id="contact-email"
+                type="email"
+                placeholder="alex@company.com"
+                required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="py-[0.85rem] px-4 border border-[#d4d4d8] rounded-xl font-inherit text-[0.95rem] bg-[#fafafa] transition-all duration-200 focus:outline-none focus:border-[#ff4b1e] focus:bg-white focus:ring-[3px] focus:ring-[#ff4b1e]/12"
@@ -63,9 +63,9 @@ export default function ContactModal({ isOpen, onClose }) {
 
             <div className="form-field flex flex-col gap-1">
               <label htmlFor="contact-message" className="text-[0.78rem] font-bold uppercase tracking-[0.05em] text-[#4a4a52]">Project Description</label>
-              <textarea 
-                id="contact-message" 
-                rows="4" 
+              <textarea
+                id="contact-message"
+                rows="4"
                 placeholder="Tell me about your product, timeline, and vision..."
                 required
                 value={formData.message}

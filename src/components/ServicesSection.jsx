@@ -84,7 +84,7 @@ export default function ServicesSection({ data, onServiceAction }) {
       </div>
 
       <div className="services-container max-w-[1040px] w-full mx-auto relative z-10">
-        
+
         {/* Section Header */}
         <header className="services-header mb-11">
           <div className="services-eyebrow-wrap inline-flex items-center gap-[0.85rem] mb-2">
@@ -106,11 +106,10 @@ export default function ServicesSection({ data, onServiceAction }) {
             return (
               <div
                 key={service.id}
-                className={`service-card group w-full rounded-2xl overflow-hidden border cursor-pointer select-none outline-none transition-[background-color,border-radius,border-color,box-shadow,transform] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isExpanded 
-                    ? 'is-expanded bg-black text-white rounded-[20px] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.22)] cursor-default' 
-                    : 'bg-[#d8d8dc] text-[#121214] border-black/[0.04] hover:bg-[#ceced5] hover:translate-x-[6px] hover:scale-[1.005] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-[#ff4b1e]/25 focus-visible:bg-[#ceced5]'
-                }`}
+                className={`service-card group w-full rounded-2xl overflow-hidden border cursor-pointer select-none outline-none transition-[background-color,border-radius,border-color,box-shadow,transform] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
+                  ? 'is-expanded bg-black text-white rounded-[20px] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.22)] cursor-default'
+                  : 'bg-[#d8d8dc] text-[#121214] border-black/[0.04] hover:bg-[#ceced5] hover:translate-x-[6px] hover:scale-[1.005] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-[#ff4b1e]/25 focus-visible:bg-[#ceced5]'
+                  }`}
                 onClick={() => !isExpanded && handleToggle(service.id)}
                 role="tab"
                 aria-expanded={isExpanded}
@@ -123,26 +122,23 @@ export default function ServicesSection({ data, onServiceAction }) {
                 }}
               >
                 {/* Header Row: Always present, smoothly morphs between collapsed and expanded */}
-                <div className={`card-header-bar w-full min-h-[56px] md:min-h-[64px] flex items-center justify-between gap-4 transition-[padding] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isExpanded 
-                    ? 'py-[1.6rem] px-[1.4rem] pb-1 md:py-[2.2rem] md:px-[2.6rem] md:pb-[0.6rem]' 
-                    : 'py-[0.85rem] px-5 md:py-[1.1rem] md:px-[2.2rem]'
-                }`}>
-                  <h3 className={`card-title font-sans tracking-[-0.01em] transition-[color,font-size] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    isExpanded 
-                      ? 'text-[1.25rem] md:text-[1.55rem] font-extrabold text-white' 
-                      : 'text-[1.1rem] md:text-[1.25rem] font-bold text-[#121214]'
+                <div className={`card-header-bar w-full min-h-[56px] md:min-h-[64px] flex items-center justify-between gap-4 transition-[padding] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
+                  ? 'py-[1.6rem] px-[1.4rem] pb-1 md:py-[2.2rem] md:px-[2.6rem] md:pb-[0.6rem]'
+                  : 'py-[0.85rem] px-5 md:py-[1.1rem] md:px-[2.2rem]'
                   }`}>
+                  <h3 className={`card-title font-sans tracking-[-0.01em] transition-[color,font-size] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
+                    ? 'text-[1.25rem] md:text-[1.55rem] font-extrabold text-white'
+                    : 'text-[1.1rem] md:text-[1.25rem] font-bold text-[#121214]'
+                    }`}>
                     <span className="card-num mr-[0.35rem]">{service.number}</span> {service.title}
                   </h3>
-                  
-                  <button 
-                    type="button" 
-                    className={`card-action-btn flex items-center justify-center cursor-pointer border-none shrink-0 transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                      isExpanded 
-                        ? 'w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#ff4b1e] text-white shadow-[0_6px_20px_rgba(255,75,30,0.4)] hover:scale-115 hover:rotate-45 hover:shadow-[0_8px_26px_rgba(255,75,30,0.65)]' 
-                        : 'w-8 h-8 md:w-9 md:h-9 rounded-full bg-white text-[#121214] shadow-[0_2px_8px_rgba(0,0,0,0.08)] group-hover:bg-[#ff4b1e] group-hover:text-white group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_6px_18px_rgba(255,75,30,0.4)]'
-                    }`}
+
+                  <button
+                    type="button"
+                    className={`card-action-btn flex items-center justify-center cursor-pointer border-none shrink-0 transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isExpanded
+                      ? 'w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#ff4b1e] text-white shadow-[0_6px_20px_rgba(255,75,30,0.4)] hover:scale-115 hover:rotate-45 hover:shadow-[0_8px_26px_rgba(255,75,30,0.65)]'
+                      : 'w-8 h-8 md:w-9 md:h-9 rounded-full bg-white text-[#121214] shadow-[0_2px_8px_rgba(0,0,0,0.08)] group-hover:bg-[#ff4b1e] group-hover:text-white group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_6px_18px_rgba(255,75,30,0.4)]'
+                      }`}
                     onClick={(e) => {
                       e.stopPropagation();
                       if (isExpanded) {
@@ -161,14 +157,12 @@ export default function ServicesSection({ data, onServiceAction }) {
                 </div>
 
                 {/* Expandable Drawer: Smoothly animates height via CSS grid without layout jumps */}
-                <div className={`card-expand-drawer grid transition-[grid-template-rows] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                }`}>
-                  <div className={`card-drawer-content overflow-hidden min-h-0 px-[1.4rem] pb-[1.8rem] md:px-[2.6rem] md:pb-[2.4rem] transition-[opacity,transform,padding] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    isExpanded 
-                      ? 'opacity-100 translate-y-0 pointer-events-auto delay-[50ms]' 
-                      : 'opacity-0 translate-y-3 pointer-events-none'
+                <div className={`card-expand-drawer grid transition-[grid-template-rows] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                   }`}>
+                  <div className={`card-drawer-content overflow-hidden min-h-0 px-[1.4rem] pb-[1.8rem] md:px-[2.6rem] md:pb-[2.4rem] transition-[opacity,transform,padding] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
+                    ? 'opacity-100 translate-y-0 pointer-events-auto delay-[50ms]'
+                    : 'opacity-0 translate-y-3 pointer-events-none'
+                    }`}>
                     {/* Tag Pills */}
                     <div className="card-tags-row flex flex-wrap gap-[0.65rem_0.85rem] mt-[1.2rem]">
                       {service.tags.map((tag, tagIdx) => (
