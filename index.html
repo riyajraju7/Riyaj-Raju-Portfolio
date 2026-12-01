@@ -7,7 +7,7 @@
   <title>Riyaj — Creative Designer</title>
   <meta name="description"
     content="Portfolio of Riyaj — Passion for transforming ideas into visually striking realities." />
-  <link rel="icon" type="image/png" href="./assets/images/riyaj-logo.png" />
+  <link rel="icon" type="image/png" href="/riyaj-logo.png" />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -189,10 +189,10 @@
           line3: "realities",
         },
         images: {
-          portrait: "./assets/images/hero-portrait.png",
-          orbitRing: "./assets/images/hero-orbit.png",
-          titleLogo: "./assets/images/im-riyaj.png",
-          navLogo: "./assets/images/riyaj-logo.png",
+          portrait: "/hero-portrait.png",
+          orbitRing: "/hero-orbit.png",
+          titleLogo: "/im-riyaj.png",
+          navLogo: "/riyaj-logo.png",
         },
         socials: [
           { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/" },
@@ -202,7 +202,7 @@
         ],
       },
       navigation: {
-        logoImage: "./assets/images/riyaj-logo.png",
+        logoImage: "/riyaj-logo.png",
         logoText: "Riyaj",
         links: [
           { name: "Home", href: "#home", active: true },
@@ -301,14 +301,14 @@
         ],
         skillsHeading: "Software Skill",
         softwareTools: [
-          { name: "Adobe Illustrator", icon: "./assets/images/tool-ai.png" },
-          { name: "Adobe Photoshop", icon: "./assets/images/tool-ps.png" },
-          { name: "Adobe After Effects", icon: "./assets/images/tool-ae.png" },
-          { name: "Adobe Premiere Pro", icon: "./assets/images/tool-pr.png" },
-          { name: "Procreate", icon: "./assets/images/tool-procreate.png" },
-          { name: "DaVinci Resolve", icon: "./assets/images/tool-davinci.png" },
+          { name: "Adobe Illustrator", icon: "/tool-ai.png" },
+          { name: "Adobe Photoshop", icon: "/tool-ps.png" },
+          { name: "Adobe After Effects", icon: "/tool-ae.png" },
+          { name: "Adobe Premiere Pro", icon: "/tool-pr.png" },
+          { name: "Procreate", icon: "/tool-procreate.png" },
+          { name: "DaVinci Resolve", icon: "/tool-davinci.png" },
         ],
-        portraitImage: "./assets/images/about-portrait.png",
+        portraitImage: "/about-portrait.png",
         portraitAlt: "Riyaj Uddin Raju Portrait",
       },
       footerSection: {
@@ -332,7 +332,7 @@
             {/* Brand Logo: Official Asset 3 */}
             <a href="#home" className="navbar-logo flex items-center gap-[0.65rem] select-none transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03]" aria-label="Riyaj Home">
               <img
-                src={navigation.logoImage || "./assets/images/riyaj-logo.png"}
+                src={navigation.logoImage || "/riyaj-logo.png"}
                 alt="Riyaj Logo"
                 className="logo-img h-9 w-auto object-contain"
               />
@@ -899,7 +899,7 @@
               </span>
               <div className="about-portrait-frame relative z-10 w-full aspect-[324/769] overflow-hidden bg-[#ff4b1e] shadow-[0_18px_45px_rgba(255,75,30,0.18)]">
                 <img
-                  src={portraitImage || './assets/images/about-portrait.png'}
+                  src={portraitImage || '/about-portrait.png'}
                   alt={portraitAlt || 'Riyaj Uddin Raju Portrait'}
                   className="about-portrait-img w-full h-full object-cover block select-none transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
                   loading="lazy"
@@ -1082,7 +1082,7 @@
                 {/* Center Rotating Orbital Halo Behind Portrait (Asset 34) */}
                 <div className="parallax-md absolute top-[11%] sm:top-[9%] lg:top-[7%] left-1/2 -translate-x-1/2 w-[350px] sm:w-[430px] lg:w-[490px] aspect-square">
                   <img
-                    src={personal.images.orbitRing || './assets/images/hero-orbit.png'}
+                    src={personal.images.orbitRing || '/hero-orbit.png'}
                     alt=""
                     className="w-full h-full object-contain select-none animate-spinSlow"
                     style={{ animationDuration: '34s' }}

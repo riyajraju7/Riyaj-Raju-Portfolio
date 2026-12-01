@@ -10,7 +10,7 @@ export default function Navbar({ navigation, onContactClick }) {
         {/* Brand Logo (Asset 3: Orange Circle with Stylized R + Riyaj) */}
         <a href="#home" className="navbar-logo flex items-center gap-[0.65rem] select-none transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03]" aria-label="Riyaj Home">
           <img
-            src={navigation.logoImage || "./assets/images/riyaj-logo.png"}
+            src={navigation.logoImage || "/riyaj-logo.png"}
             alt="Riyaj"
             className="logo-img h-9 w-auto object-contain"
           />

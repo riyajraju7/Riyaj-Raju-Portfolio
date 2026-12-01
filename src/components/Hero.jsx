@@ -36,7 +36,7 @@ export default function Hero({ data, onHireClick }) {
         {/* Center Rotating Orbital Halo Behind Portrait (Asset 34) */}
         <div className="parallax-md absolute top-[11%] sm:top-[9%] lg:top-[7%] left-1/2 -translate-x-1/2 w-[350px] sm:w-[430px] lg:w-[490px] aspect-square">
           <img
-            src={personal.images?.orbitRing || './assets/images/hero-orbit.png'}
+            src={personal.images?.orbitRing || '/hero-orbit.png'}
             alt=""
             className="w-full h-full object-contain select-none animate-spinSlow"
             style={{ animationDuration: '34s' }}
@@ -150,7 +150,7 @@ export default function Hero({ data, onHireClick }) {
           {/* Portrait */}
           <div className="hero-portrait-container group relative flex flex-col items-center justify-end mt-2 lg:mt-[clamp(1.6rem,4vh,2.8rem)] -mb-[6px] leading-none w-full z-[5] animate-portraitEntrance">
             <img
-              src={personal.images?.portrait || './assets/images/hero-portrait.png'}
+              src={personal.images?.portrait || '/hero-portrait.png'}
               alt={`${personal.name} — ${personal.title}`}
               className="hero-portrait-img relative z-[5] w-[clamp(285px,76vw,355px)] sm:w-[clamp(320px,50vw,390px)] lg:w-[clamp(340px,33vw,420px)] h-auto block mb-0 align-bottom object-contain select-none pointer-events-none drop-shadow-[0_15px_35px_rgba(0,0,0,0.08)] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 group-hover:scale-[1.015] group-hover:drop-shadow-[0_22px_45px_rgba(0,0,0,0.14)] will-change-transform"
               loading="eager"

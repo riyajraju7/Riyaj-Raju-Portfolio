@@ -16,10 +16,10 @@ export const portfolioData = {
       line3: "realities",
     },
     images: {
-      portrait: "./assets/images/hero-portrait.png",
-      orbitRing: "./assets/images/hero-orbit.png",
-      titleLogo: "./assets/images/im-riyaj.png",
-      navLogo: "./assets/images/riyaj-logo.png",
+      portrait: "/hero-portrait.png",
+      orbitRing: "/hero-orbit.png",
+      titleLogo: "/im-riyaj.png",
+      navLogo: "/riyaj-logo.png",
     },
     socials: [
       { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/" },
@@ -30,7 +30,7 @@ export const portfolioData = {
   },
 
   navigation: {
-    logoImage: "./assets/images/riyaj-logo.png",
+    logoImage: "/riyaj-logo.png",
     logoText: "Riyaj",
     links: [
       { name: "Home", href: "#home", active: true },
@@ -142,14 +142,14 @@ export const portfolioData = {
     ],
     skillsHeading: "Software Skill",
     softwareTools: [
-      { name: "Adobe Illustrator", icon: "./assets/images/tool-ai.png" },
-      { name: "Adobe Photoshop", icon: "./assets/images/tool-ps.png" },
-      { name: "Adobe After Effects", icon: "./assets/images/tool-ae.png" },
-      { name: "Adobe Premiere Pro", icon: "./assets/images/tool-pr.png" },
-      { name: "Procreate", icon: "./assets/images/tool-procreate.png" },
-      { name: "DaVinci Resolve", icon: "./assets/images/tool-davinci.png" },
+      { name: "Adobe Illustrator", icon: "/tool-ai.png" },
+      { name: "Adobe Photoshop", icon: "/tool-ps.png" },
+      { name: "Adobe After Effects", icon: "/tool-ae.png" },
+      { name: "Adobe Premiere Pro", icon: "/tool-pr.png" },
+      { name: "Procreate", icon: "/tool-procreate.png" },
+      { name: "DaVinci Resolve", icon: "/tool-davinci.png" },
     ],
-    portraitImage: "./assets/images/about-portrait.png",
+    portraitImage: "/about-portrait.png",
     portraitAlt: "Riyaj Uddin Raju Portrait",
   },
 

@@ -151,7 +151,7 @@ export default function AboutSection({ data }) {
 
           <div className="about-portrait-frame relative z-10 w-full aspect-[324/769] overflow-hidden bg-[#ff4b1e] shadow-[0_18px_45px_rgba(255,75,30,0.18)]">
             <img
-              src={portraitImage || './assets/images/about-portrait.png'}
+              src={portraitImage || '/about-portrait.png'}
               alt={portraitAlt || 'Riyaj Uddin Raju Portrait'}
               className="about-portrait-img w-full h-full object-cover block select-none transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
               loading="lazy"
