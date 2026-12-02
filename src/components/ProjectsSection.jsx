@@ -97,15 +97,15 @@ function ProjectHangingCard({ category, onSelect, compact = false }) {
       {/* Hanging Hardware: Wire Pin + Vertical String + Semicircular Clasp + Black Clip */}
       <div className="flex flex-col items-center pointer-events-none select-none relative z-20" aria-hidden="true">
         {/* Pin dot on the curved wire */}
-        <span className="w-[7px] h-[7px] rounded-full bg-[#121214] block -mt-[3.5px] shadow-[0_1px_2px_rgba(0,0,0,0.2)]" />
+        <span className={`rounded-full bg-[#121214] block shadow-[0_1px_2px_rgba(0,0,0,0.2)] ${compact ? 'w-[5px] h-[5px]' : 'w-[7px] h-[7px] -mt-[3.5px]'}`} />
         {/* Vertical hanging cord */}
-        <span className="w-[1.25px] h-[26px] md:h-[34px] lg:h-[40px] bg-[#121214]/85 block" />
+        <span className={`w-[1.25px] bg-[#121214]/85 block ${compact ? 'h-[14px] sm:h-[22px]' : 'h-[26px] md:h-[34px] lg:h-[40px]'}`} />
         {/* Semicircular ring + small eyelet dot + solid black clip overlapping card top edge */}
-        <div className="relative flex flex-col items-center -mb-[6px]">
-          <div className="w-[18px] h-[10px] rounded-t-full border-[1.6px] border-b-0 border-[#121214] bg-transparent relative flex items-end justify-center">
-            <span className="w-[4px] h-[4px] rounded-full bg-[#121214] mb-[1px]" />
+        <div className="relative flex flex-col items-center -mb-[5px] sm:-mb-[6px]">
+          <div className="w-[16px] sm:w-[18px] h-[9px] sm:h-[10px] rounded-t-full border-[1.5px] sm:border-[1.6px] border-b-0 border-[#121214] bg-transparent relative flex items-end justify-center">
+            <span className="w-[3.5px] h-[3.5px] sm:w-[4px] sm:h-[4px] rounded-full bg-[#121214] mb-[1px]" />
           </div>
-          <div className="w-[24px] h-[8px] rounded-[2px] bg-[#0c0c0e] shadow-[0_2px_6px_rgba(0,0,0,0.2)]" />
+          <div className="w-[20px] sm:w-[24px] h-[7px] sm:h-[8px] rounded-[2px] bg-[#0c0c0e] shadow-[0_2px_6px_rgba(0,0,0,0.2)]" />
         </div>
       </div>
 
@@ -121,10 +121,10 @@ function ProjectHangingCard({ category, onSelect, compact = false }) {
           }
         }}
         aria-label={`Open ${category.title} projects`}
-        className="project-card group relative w-full bg-white rounded-[14px] p-3.5 sm:p-4 lg:p-[18px] border border-black/[0.05] shadow-[0_10px_28px_rgba(0,0,0,0.06)] cursor-pointer select-none outline-none transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-[#ff4b1e]/45 hover:shadow-[0_22px_48px_rgba(255,75,30,0.16),0_10px_24px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-[#ff4b1e]"
+        className={`project-card group relative w-full bg-white rounded-[12px] sm:rounded-[14px] border border-black/[0.05] shadow-[0_10px_28px_rgba(0,0,0,0.06)] cursor-pointer select-none outline-none transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-[#ff4b1e]/45 hover:shadow-[0_22px_48px_rgba(255,75,30,0.16),0_10px_24px_rgba(0,0,0,0.08)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#ff4b1e] ${compact ? 'p-2.5 sm:p-4' : 'p-3.5 sm:p-4 lg:p-[18px]'}`}
       >
         {/* Featured Thumbnail Box */}
-        <div className="project-thumb-frame w-full aspect-[1.12/1] rounded-[10px] border border-[#121214]/85 overflow-hidden bg-[#fafafa] transition-colors duration-300 group-hover:border-[#ff4b1e]">
+        <div className="project-thumb-frame w-full aspect-[1.12/1] rounded-[8px] sm:rounded-[10px] border border-[#121214]/85 overflow-hidden bg-[#fafafa] transition-colors duration-300 group-hover:border-[#ff4b1e]">
           {category.featuredThumbnail ? (
             <img
               src={category.featuredThumbnail}
@@ -138,24 +138,24 @@ function ProjectHangingCard({ category, onSelect, compact = false }) {
         </div>
 
         {/* Category Title */}
-        <h3 className="mt-4 sm:mt-5 font-sans text-[1.02rem] sm:text-[1.12rem] lg:text-[1.18rem] font-extrabold tracking-[-0.015em] text-[#121214] transition-colors duration-300 group-hover:text-[#ff4b1e]">
+        <h3 className={`font-sans font-extrabold tracking-[-0.015em] text-[#121214] transition-colors duration-300 group-hover:text-[#ff4b1e] ${compact ? 'mt-2.5 sm:mt-4 text-[0.92rem] sm:text-[1.12rem]' : 'mt-4 sm:mt-5 text-[1.02rem] sm:text-[1.12rem] lg:text-[1.18rem]'}`}>
           {category.title}
         </h3>
 
         {/* Crisp Horizontal Divider */}
-        <div className="mt-2 w-full h-[1px] bg-[#121214]/75 transition-colors duration-300 group-hover:bg-[#ff4b1e]/55" aria-hidden="true" />
+        <div className="mt-1.5 sm:mt-2 w-full h-[1px] bg-[#121214]/75 transition-colors duration-300 group-hover:bg-[#ff4b1e]/55" aria-hidden="true" />
 
         {/* Bottom Action Row */}
-        <div className="mt-3.5 sm:mt-4 flex items-center justify-between">
-          <span className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#80808a] opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+        <div className={`flex items-center justify-between ${compact ? 'mt-2.5 sm:mt-3.5' : 'mt-3.5 sm:mt-4'}`}>
+          <span className="font-sans text-[0.68rem] sm:text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#80808a] opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
             Explore
           </span>
 
           <span
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#ececef] text-[#121214] inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:bg-[#ff4b1e] group-hover:text-white group-hover:translate-x-0.5 group-hover:scale-110 group-hover:shadow-[0_6px_16px_rgba(255,75,30,0.35)]"
+            className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#ececef] text-[#121214] inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:bg-[#ff4b1e] group-hover:text-white group-hover:translate-x-0.5 group-hover:scale-110 group-hover:shadow-[0_6px_16px_rgba(255,75,30,0.35)]"
             aria-hidden="true"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -173,7 +173,7 @@ export default function ProjectsSection({ data, onSelectCategory }) {
 
   return (
     <section
-      className="projects-section w-full bg-[#f2f2f2] pt-[4rem] md:pt-[5.5rem] pb-24 md:pb-36 px-4 md:px-6 relative overflow-hidden scroll-mt-20"
+      className="projects-section w-full bg-[#f2f2f2] pt-12 sm:pt-[4rem] md:pt-[5.5rem] pb-16 sm:pb-24 md:pb-36 px-4 sm:px-6 relative overflow-hidden scroll-mt-20"
       id="projects"
       aria-label="Projects"
       onMouseMove={handleSectionPointerMove}
@@ -281,21 +281,21 @@ export default function ProjectsSection({ data, onSelectCategory }) {
           </div>
         </div>
 
-        {/* Mobile (< md): Clean Responsive Header + Hanging Card Grid */}
+        {/* Mobile (< md): Clean Responsive Header + 2-Column Hanging Gallery Grid */}
         <div className="flex md:hidden flex-col items-center w-full">
           <div className="flex justify-center pointer-events-none select-none mb-2">
             <img
               src={headerImage || '/projects-header.png'}
               alt="Projects"
-              className="w-[220px] sm:w-[255px] h-auto object-contain"
+              className="w-[210px] sm:w-[255px] h-auto object-contain"
               style={{ transform: 'translateX(-2.13%)' }}
               loading="lazy"
             />
           </div>
 
-          <div className="w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#121214]/70 to-transparent -mt-3 mb-0" aria-hidden="true" />
+          <div className="w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#121214]/70 to-transparent -mt-3 mb-2" aria-hidden="true" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-[540px]">
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-6 w-full max-w-[560px]">
             {categories.map((cat) => (
               <ProjectHangingCard key={cat.id} category={cat} onSelect={onSelectCategory} compact />
             ))}

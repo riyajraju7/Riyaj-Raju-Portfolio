@@ -16,7 +16,7 @@ export default function AboutSection({ data }) {
 
   return (
     <section
-      className="about-section w-full bg-[#f2f2f2] pt-[3.5rem] md:pt-[5rem] pb-24 md:pb-36 px-4 md:px-6 relative overflow-hidden scroll-mt-20"
+      className="about-section w-full bg-[#f2f2f2] pt-12 md:pt-[5rem] pb-16 md:pb-32 px-4 sm:px-6 relative overflow-hidden scroll-mt-20"
       id="about"
       aria-label="About Me"
       onMouseMove={handleSectionPointerMove}
@@ -111,7 +111,7 @@ export default function AboutSection({ data }) {
             </h3>
 
             <div
-              className="about-tools-grid mt-6 grid grid-cols-4 gap-4 sm:gap-5 w-fit"
+              className="about-tools-grid mt-6 grid grid-cols-3 sm:grid-cols-4 gap-3.5 sm:gap-5 w-fit"
               role="list"
               aria-label="Software Skills"
             >
@@ -120,7 +120,7 @@ export default function AboutSection({ data }) {
                   key={idx}
                   role="listitem"
                   title={tool.name}
-                  className="about-tool-item w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] md:w-[68px] md:h-[68px] flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:scale-105"
+                  className="about-tool-item w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] md:w-[68px] md:h-[68px] flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:scale-105"
                 >
                   <img
                     src={tool.icon}
@@ -149,11 +149,11 @@ export default function AboutSection({ data }) {
             ★
           </span>
 
-          <div className="about-portrait-frame relative z-10 w-full aspect-[324/769] overflow-hidden bg-[#ff4b1e] shadow-[0_18px_45px_rgba(255,75,30,0.18)]">
+          <div className="about-portrait-frame relative z-10 w-full aspect-[4/5] sm:aspect-[3/4] lg:aspect-[324/769] rounded-[18px] lg:rounded-none overflow-hidden bg-[#ff4b1e] shadow-[0_18px_45px_rgba(255,75,30,0.18)]">
             <img
               src={portraitImage || '/about-portrait.png'}
               alt={portraitAlt || 'Riyaj Uddin Raju Portrait'}
-              className="about-portrait-img w-full h-full object-cover block select-none transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
+              className="about-portrait-img w-full h-full object-cover object-top block select-none transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
               loading="lazy"
             />
           </div>

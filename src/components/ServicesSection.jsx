@@ -11,7 +11,7 @@ export default function ServicesSection({ data, onServiceAction }) {
 
   return (
     <section
-      className="services-section w-full bg-[#f2f2f2] pt-[4.5rem] md:pt-[6.5rem] pb-16 md:pb-24 px-4 md:px-6 relative overflow-hidden scroll-mt-20"
+      className="services-section w-full bg-[#f2f2f2] pt-12 sm:pt-16 md:pt-[6.5rem] pb-14 md:pb-24 px-4 sm:px-6 relative overflow-hidden scroll-mt-20"
       id="services"
       aria-label="Services I Provide"
       onMouseMove={handleSectionPointerMove}
@@ -86,29 +86,29 @@ export default function ServicesSection({ data, onServiceAction }) {
       <div className="services-container max-w-[1040px] w-full mx-auto relative z-10">
 
         {/* Section Header */}
-        <header className="services-header mb-11">
-          <div className="services-eyebrow-wrap inline-flex items-center gap-[0.85rem] mb-2">
-            <span className="services-eyebrow font-sans text-[1.15rem] font-semibold text-[#121214] tracking-[-0.01em]">{eyebrow || 'My Specialization'}</span>
-            <span className="services-eyebrow-line inline-block w-[50px] md:w-[75px] h-[2.5px] bg-[#ff4b1e] rounded-[2px]" aria-hidden="true"></span>
+        <header className="services-header mb-8 sm:mb-11">
+          <div className="services-eyebrow-wrap inline-flex items-center gap-3 mb-2">
+            <span className="services-eyebrow font-sans text-[1rem] sm:text-[1.15rem] font-semibold text-[#121214] tracking-[-0.01em]">{eyebrow || 'My Specialization'}</span>
+            <span className="services-eyebrow-line inline-block w-[44px] sm:w-[50px] md:w-[75px] h-[2.5px] bg-[#ff4b1e] rounded-[2px]" aria-hidden="true"></span>
           </div>
 
-          <h2 className="services-headline text-[clamp(2.2rem,8vw,3.2rem)] md:text-[clamp(2.8rem,5.5vw,4.4rem)] leading-[1.15] tracking-[0.06em] md:tracking-[0.08em] [word-spacing:0.25em] flex flex-wrap gap-[0.85rem] md:gap-5 items-baseline">
+          <h2 className="services-headline text-[clamp(2.2rem,8vw,3.2rem)] md:text-[clamp(2.8rem,5.5vw,4.4rem)] leading-[1.15] tracking-[0.06em] md:tracking-[0.08em] [word-spacing:0.25em] flex flex-wrap gap-3 sm:gap-[0.85rem] md:gap-5 items-baseline">
             <span className="headline-orange font-bageba text-[#ff4b1e] tracking-[0.08em]">{titleHighlight || 'Service'}</span>{' '}
             <span className="headline-dark font-bageba text-black tracking-[0.08em]">{titleMain || 'I Provide'}</span>
           </h2>
         </header>
 
         {/* Interactive Smooth Accordion List */}
-        <div className="services-accordion-list flex flex-col gap-[1.15rem] w-full" role="tablist" aria-label="Services List">
+        <div className="services-accordion-list flex flex-col gap-3.5 sm:gap-[1.15rem] w-full" role="tablist" aria-label="Services List">
           {services.map((service) => {
             const isExpanded = service.id === activeId;
 
             return (
               <div
                 key={service.id}
-                className={`service-card group w-full rounded-2xl overflow-hidden border cursor-pointer select-none outline-none transition-[background-color,border-radius,border-color,box-shadow,transform] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
-                  ? 'is-expanded bg-black text-white rounded-[20px] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.22)] cursor-default'
-                  : 'bg-[#d8d8dc] text-[#121214] border-black/[0.04] hover:bg-[#ceced5] hover:translate-x-[6px] hover:scale-[1.005] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-[#ff4b1e]/25 focus-visible:bg-[#ceced5]'
+                className={`service-card group w-full rounded-[16px] md:rounded-2xl overflow-hidden border cursor-pointer select-none outline-none transition-[background-color,border-radius,border-color,box-shadow,transform] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
+                  ? 'is-expanded bg-black text-white rounded-[18px] md:rounded-[20px] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.22)] cursor-default'
+                  : 'bg-[#d8d8dc] text-[#121214] border-black/[0.04] hover:bg-[#ceced5] hover:translate-x-[6px] hover:scale-[1.005] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-[#ff4b1e]/25 active:scale-[0.99] focus-visible:bg-[#ceced5]'
                   }`}
                 onClick={() => !isExpanded && handleToggle(service.id)}
                 role="tab"

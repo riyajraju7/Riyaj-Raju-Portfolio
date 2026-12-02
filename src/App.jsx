@@ -23,12 +23,14 @@ export default function App() {
   const [activeProjectSlug, setActiveProjectSlug] = useState(() =>
     getCategorySlugFromHash(categories)
   );
+  const [activeSectionHref, setActiveSectionHref] = useState('#home');
 
   useEffect(() => {
     const handleHashChange = () => {
       const nextSlug = getCategorySlugFromHash(categories);
       setActiveProjectSlug(nextSlug);
       if (nextSlug) {
+        setActiveSectionHref('#projects');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
@@ -36,18 +38,49 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [categories]);
 
+  useEffect(() => {
+    if (activeProjectSlug) {
+      setActiveSectionHref('#projects');
+      return;
+    }
+
+    const sectionIds = ['home', 'services', 'about', 'projects'];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSectionHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [activeProjectSlug]);
+
   const handleContactClick = () => {
     setModalOpen(true);
   };
 
   const handleSelectCategory = (slug) => {
     setActiveProjectSlug(slug);
+    setActiveSectionHref('#projects');
     window.history.pushState(null, '', `#projects/${slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackToProjects = () => {
     setActiveProjectSlug(null);
+    setActiveSectionHref('#projects');
     window.history.pushState(null, '', '#projects');
     setTimeout(() => {
       const el = document.getElementById('projects');
@@ -57,6 +90,7 @@ export default function App() {
 
   const handleNavigateSection = (href) => {
     if (!href || !href.startsWith('#')) return;
+    setActiveSectionHref(href);
     if (activeProjectSlug) {
       setActiveProjectSlug(null);
       window.history.pushState(null, '', href);
@@ -76,6 +110,7 @@ export default function App() {
       {/* Floating Capsule Header */}
       <Navbar
         navigation={portfolioData.navigation}
+        activeHref={activeSectionHref}
         onContactClick={handleContactClick}
         onNavigate={handleNavigateSection}
       />

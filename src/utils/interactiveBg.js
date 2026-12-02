@@ -1,8 +1,14 @@
 /**
  * Updates CSS custom properties on a section element for smooth,
  * zero-rerender interactive cursor parallax and spotlight tracking.
+ * Skips updates on touch pointers to keep mobile scrolling at 60fps.
  */
 export function handleSectionPointerMove(e) {
+  if (e.pointerType === 'touch') return;
+  if (typeof window !== 'undefined' && window.matchMedia && !window.matchMedia('(hover: hover)').matches) {
+    return;
+  }
+
   const el = e.currentTarget;
   const rect = el.getBoundingClientRect();
   if (!rect.width || !rect.height) return;

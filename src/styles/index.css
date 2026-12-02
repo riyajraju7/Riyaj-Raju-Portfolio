@@ -77,9 +77,11 @@
   html {
     font-size: 16px;
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 96px;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -87,7 +89,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
   }
 }
@@ -145,7 +147,7 @@
     bottom: 0px;
     left: 0;
     right: 0;
-    height: 340px;
+    height: 240px;
     background: linear-gradient(to top,
         rgba(255, 75, 30, 0.90) 0%,
         rgba(255, 75, 30, 0.82) 20%,
@@ -157,6 +159,12 @@
     animation: ambientGlowBreathe 6s ease-in-out infinite alternate;
     transform-origin: bottom center;
     will-change: opacity;
+  }
+
+  @media (min-width: 768px) {
+    .hero-ambient-glow {
+      height: 340px;
+    }
   }
 
   /* Dual Button Bageba Text Hover Inversion */

@@ -13,7 +13,7 @@ export default function Hero({ data, onHireClick }) {
 
   return (
     <section
-      className="hero-section relative w-full flex flex-col justify-end overflow-hidden min-h-[calc(100vh-90px)]"
+      className="hero-section relative w-full flex flex-col justify-end overflow-hidden lg:min-h-[calc(100vh-90px)]"
       id="home"
       onMouseMove={handleSectionPointerMove}
       onMouseLeave={handleSectionPointerLeave}
@@ -27,14 +27,14 @@ export default function Hero({ data, onHireClick }) {
         <div className="interactive-spotlight absolute inset-0" />
 
         {/* Soft Breathing Ambient Orange Orbs */}
-        <div className="absolute top-[10%] left-[8%] w-[260px] h-[260px] md:w-[360px] md:h-[360px] rounded-full bg-[#ff4b1e]/[0.1] blur-[95px] animate-pulseSoft" />
+        <div className="absolute top-[10%] left-[8%] w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] md:w-[360px] md:h-[360px] rounded-full bg-[#ff4b1e]/[0.1] blur-[95px] animate-pulseSoft" />
         <div
-          className="absolute top-[12%] right-[8%] w-[260px] h-[260px] md:w-[360px] md:h-[360px] rounded-full bg-[#ff4b1e]/[0.1] blur-[95px] animate-pulseSoft"
+          className="absolute top-[12%] right-[8%] w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] md:w-[360px] md:h-[360px] rounded-full bg-[#ff4b1e]/[0.1] blur-[95px] animate-pulseSoft"
           style={{ animationDelay: '2s' }}
         />
 
         {/* Center Rotating Orbital Halo Behind Portrait (Asset 34) */}
-        <div className="parallax-md absolute top-[11%] sm:top-[9%] lg:top-[7%] left-1/2 -translate-x-1/2 w-[350px] sm:w-[430px] lg:w-[490px] aspect-square">
+        <div className="parallax-md absolute top-[22%] sm:top-[15%] lg:top-[7%] left-1/2 -translate-x-1/2 w-[280px] sm:w-[410px] lg:w-[490px] aspect-square">
           <img
             src={personal.images?.orbitRing || '/hero-orbit.png'}
             alt=""
@@ -135,41 +135,41 @@ export default function Hero({ data, onHireClick }) {
       </div>
 
       {/* Main Content Grid Area */}
-      <div className="hero-content-wrapper max-w-[1180px] w-full mx-auto px-6 lg:pl-20 lg:pr-16 grid grid-cols-1 lg:grid-cols-[1fr_minmax(340px,430px)_1fr] gap-6 lg:gap-4 pt-6 lg:pt-0 items-end relative">
-        {/* Left Column: Quote + Left 2 Skill Pills */}
-        <div className="hero-left-col order-2 lg:order-1 flex flex-col justify-between items-center lg:items-start lg:self-stretch pt-2 lg:pt-[clamp(86px,12vh,130px)] pb-4 lg:pb-[148px] relative z-[25] animate-heroSlideInLeft">
+      <div className="hero-content-wrapper max-w-[1180px] w-full mx-auto px-4 sm:px-6 lg:pl-20 lg:pr-16 grid grid-cols-1 lg:grid-cols-[1fr_minmax(340px,430px)_1fr] gap-4 sm:gap-6 lg:gap-4 pt-5 sm:pt-7 lg:pt-0 items-end relative">
+        {/* Left Column on Desktop / 3rd on Mobile: Quote + Left 2 Skill Pills */}
+        <div className="hero-left-col order-3 lg:order-1 flex flex-col justify-between items-center lg:items-start lg:self-stretch pt-2 lg:pt-[clamp(86px,12vh,130px)] pb-3 lg:pb-[148px] relative z-[25] animate-heroSlideInLeft">
           <QuoteBox quote={personal.quote} />
 
-          <div className="mt-7 lg:mt-0 w-full flex justify-center lg:justify-start">
+          <div className="mt-5 sm:mt-7 lg:mt-0 w-full flex justify-center lg:justify-start">
             <SkillPills skills={leftSkills} className="lg:justify-start" />
           </div>
         </div>
 
         {/* Center Column: Tall Portrait inside Orbital Halo + Floating Dual Button */}
-        <div className="hero-center-col order-1 lg:order-2 flex flex-col items-center text-center relative mb-0">
+        <div className="hero-center-col order-2 lg:order-2 flex flex-col items-center text-center relative mb-0">
           {/* Portrait */}
-          <div className="hero-portrait-container group relative flex flex-col items-center justify-end mt-2 lg:mt-[clamp(1.6rem,4vh,2.8rem)] -mb-[6px] leading-none w-full z-[5] animate-portraitEntrance">
+          <div className="hero-portrait-container group relative flex flex-col items-center justify-end mt-1 sm:mt-2 lg:mt-[clamp(1.6rem,4vh,2.8rem)] -mb-[6px] leading-none w-full z-[5] animate-portraitEntrance">
             <img
               src={personal.images?.portrait || '/hero-portrait.png'}
               alt={`${personal.name} — ${personal.title}`}
-              className="hero-portrait-img relative z-[5] w-[clamp(285px,76vw,355px)] sm:w-[clamp(320px,50vw,390px)] lg:w-[clamp(340px,33vw,420px)] h-auto block mb-0 align-bottom object-contain select-none pointer-events-none drop-shadow-[0_15px_35px_rgba(0,0,0,0.08)] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 group-hover:scale-[1.015] group-hover:drop-shadow-[0_22px_45px_rgba(0,0,0,0.14)] will-change-transform"
+              className="hero-portrait-img relative z-[5] w-[clamp(245px,70vw,330px)] sm:w-[clamp(310px,48vw,385px)] lg:w-[clamp(340px,33vw,420px)] h-auto block mb-0 align-bottom object-contain select-none pointer-events-none drop-shadow-[0_15px_35px_rgba(0,0,0,0.08)] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 group-hover:scale-[1.015] group-hover:drop-shadow-[0_22px_45px_rgba(0,0,0,0.14)] will-change-transform"
               loading="eager"
             />
           </div>
 
           {/* Floating Dual Action Button on top of orange gradient */}
-          <div className="hero-dual-btn-wrapper absolute bottom-[22px] md:bottom-[28px] lg:bottom-[34px] left-1/2 -translate-x-1/2 z-[25] whitespace-nowrap animate-dualBtnEntrance flex justify-center w-[95%] md:w-auto">
+          <div className="hero-dual-btn-wrapper absolute bottom-[18px] sm:bottom-[24px] lg:bottom-[34px] left-1/2 -translate-x-1/2 z-[25] whitespace-nowrap animate-dualBtnEntrance flex justify-center w-auto">
             <DualButton cta={cta} onHireClick={onHireClick} />
           </div>
         </div>
 
-        {/* Right Column: Intro Block (Hello There / I'm Riyaj / Creative Designer) + Right 3 Skill Pills */}
-        <div className="hero-right-col order-3 lg:order-3 flex flex-col justify-between items-center lg:self-stretch pt-2 lg:pt-[clamp(86px,12vh,130px)] pb-6 lg:pb-[148px] relative z-[25] animate-heroSlideInRight">
+        {/* Right Column on Desktop / Top Intro on Mobile */}
+        <div className="hero-right-col order-1 lg:order-3 flex flex-col justify-between items-center lg:self-stretch pt-1 lg:pt-[clamp(86px,12vh,130px)] pb-1 lg:pb-[148px] relative z-[25] animate-heroSlideInRight">
           {/* Intro Text Group */}
           <div className="hero-intro-group flex flex-col items-center text-center animate-heroFadeInUp">
-            <div className="hero-greeting-tag inline-flex items-center gap-[0.55rem] mb-[0.35rem]">
-              <span className="greeting-dash inline-block w-[26px] h-[2px] bg-[#ff4b1e] rounded-[2px]" aria-hidden="true"></span>
-              <span className="greeting-text font-sans text-[1.05rem] font-medium text-[#121214] tracking-[-0.01em]">
+            <div className="hero-greeting-tag inline-flex items-center gap-[0.55rem] mb-[0.3rem]">
+              <span className="greeting-dash inline-block w-[22px] sm:w-[26px] h-[2px] bg-[#ff4b1e] rounded-[2px]" aria-hidden="true"></span>
+              <span className="greeting-text font-sans text-[0.95rem] sm:text-[1.05rem] font-medium text-[#121214] tracking-[-0.01em]">
                 {personal.greeting || 'Hello There!'}
               </span>
             </div>
@@ -179,33 +179,28 @@ export default function Hero({ data, onHireClick }) {
                 <img
                   src={personal.images.titleLogo}
                   alt="I'm Riyaj"
-                  className="hero-title-img h-11 md:h-[clamp(48px,4.8vw,64px)] w-auto object-contain"
+                  className="hero-title-img h-10 sm:h-11 md:h-[clamp(48px,4.8vw,64px)] w-auto object-contain"
                 />
               ) : (
                 <div className="hero-title-text flex items-baseline gap-[0.6rem]">
-                  <span className="title-im font-sans text-[clamp(2.8rem,6vw,4.2rem)] font-black text-black tracking-[-0.04em] leading-none">
+                  <span className="title-im font-sans text-[clamp(2.5rem,6vw,4.2rem)] font-black text-black tracking-[-0.04em] leading-none">
                     {personal.firstName || "I'm"}
                   </span>{' '}
-                  <span className="title-name-bageba font-bageba text-[clamp(3.2rem,6.5vw,4.6rem)] text-[#ff4b1e] leading-none">
+                  <span className="title-name-bageba font-bageba text-[clamp(2.9rem,6.5vw,4.6rem)] text-[#ff4b1e] leading-none">
                     {personal.name || 'Riyaj'}
                   </span>
                 </div>
               )}
             </h1>
 
-            <p className="hero-subtitle font-sans text-[1.15rem] md:text-[1.22rem] font-medium text-[#121214] tracking-[0.02em] mb-0">
+            <p className="hero-subtitle font-sans text-[1rem] sm:text-[1.15rem] md:text-[1.22rem] font-medium text-[#121214] tracking-[0.02em] mb-0">
               {personal.title || 'Creative Designer'}
             </p>
           </div>
-
-          {/* Right 3 Skill Pills */}
-          {/* <div className="mt-7 lg:mt-0 w-full flex justify-center">
-            <SkillPills skills={rightSkills} />
-          </div> */}
         </div>
 
         {/* Mobile/Tablet Social Links Row */}
-        <div className="order-4 flex lg:hidden justify-center pb-8 relative z-[25]">
+        <div className="order-4 flex lg:hidden justify-center pb-7 pt-1 relative z-[25]">
           <SocialLinks socials={personal.socials} direction="row" />
         </div>
       </div>

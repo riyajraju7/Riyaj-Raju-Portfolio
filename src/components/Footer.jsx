@@ -39,7 +39,7 @@ export default function Footer({ data, navigation, socials = [], portfolioLink, 
   };
 
   return (
-    <footer className="relative w-full bg-[#0a0a0c] text-white  overflow-hidden border-t border-black/10" aria-label="Footer">
+    <footer className="relative w-full bg-[#0a0a0c] text-white rounded-t-[24px] md:rounded-t-[40px] overflow-hidden border-t border-black/10" aria-label="Footer">
       {/* Subtle Ambient Orange Glow */}
       <div
         className="pointer-events-none absolute -top-24 right-[8%] w-[320px] h-[320px] md:w-[440px] md:h-[440px] bg-[#ff4b1e]/[0.14] blur-[120px]"
@@ -78,11 +78,11 @@ export default function Footer({ data, navigation, socials = [], portfolioLink, 
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 shrink-0 w-full md:w-auto">
             <button
               type="button"
               onClick={onContactClick}
-              className="group inline-flex items-center gap-3 bg-white text-[#121214] hover:bg-[#ff4b1e] hover:text-white h-[48px] pl-6 pr-3 rounded-full font-sans text-sm font-bold transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(255,75,30,0.35)] cursor-pointer"
+              className="group inline-flex items-center justify-center sm:justify-start gap-3 bg-white text-[#121214] hover:bg-[#ff4b1e] hover:text-white h-[48px] pl-6 pr-3 rounded-full font-sans text-sm font-bold transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(255,75,30,0.35)] active:scale-[0.98] cursor-pointer"
             >
               <span>{data?.primaryCtaText || 'Get in Touch'}</span>
               <span className="w-7 h-7 rounded-full bg-[#ff4b1e] text-white group-hover:bg-white group-hover:text-[#ff4b1e] inline-flex items-center justify-center transition-all duration-300 group-hover:rotate-45">
@@ -97,7 +97,7 @@ export default function Footer({ data, navigation, socials = [], portfolioLink, 
               href={portfolioLink || 'https://www.pinterest.com/riyaj_raju7/_created/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-[48px] px-6 rounded-full border border-white/15 bg-white/[0.03] text-zinc-200 font-sans text-sm font-semibold transition-all duration-300 hover:border-[#ff4b1e] hover:text-[#ff4b1e] hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center h-[48px] px-6 rounded-full border border-white/15 bg-white/[0.03] text-zinc-200 font-sans text-sm font-semibold transition-all duration-300 hover:border-[#ff4b1e] hover:text-[#ff4b1e] hover:-translate-y-0.5 active:scale-[0.98]"
             >
               {data?.secondaryCtaText || 'View Portfolio'}
             </a>

@@ -19,6 +19,8 @@ export default function ProjectDetailPage({
 
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setLightboxIndex(null);
@@ -29,7 +31,10 @@ export default function ProjectDetailPage({
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [lightboxIndex, projects.length]);
 
   if (!category) return null;
@@ -142,7 +147,7 @@ export default function ProjectDetailPage({
                 }}
                 aria-label={`View ${item.title} full size`}
                 style={{ animationDelay: `${Math.min(idx * 60, 420)}ms` }}
-                className="group break-inside-avoid mb-6 inline-block w-full bg-white rounded-[18px] p-3.5 border border-black/[0.06] shadow-[0_10px_28px_rgba(0,0,0,0.06)] cursor-pointer outline-none transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#ff4b1e]/45 hover:shadow-[0_20px_44px_rgba(255,75,30,0.16),0_10px_22px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-[#ff4b1e] animate-projectFadeUp"
+                className="group break-inside-avoid mb-5 sm:mb-6 inline-block w-full bg-white rounded-[16px] sm:rounded-[18px] p-3 sm:p-3.5 border border-black/[0.06] shadow-[0_10px_28px_rgba(0,0,0,0.06)] cursor-pointer outline-none transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#ff4b1e]/45 hover:shadow-[0_20px_44px_rgba(255,75,30,0.16),0_10px_22px_rgba(0,0,0,0.08)] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[#ff4b1e] animate-projectFadeUp"
               >
                 {/* Natural Image Frame: Zero cropping, adapts to original photo aspect ratio */}
                 <div className="relative w-full rounded-[12px] overflow-hidden bg-[#f4f4f6] border border-black/[0.08] transition-colors duration-300 group-hover:border-[#ff4b1e]/50">
@@ -323,9 +328,33 @@ export default function ProjectDetailPage({
             </div>
 
             <div className="mt-4 text-center">
-              <h3 className="font-sans text-lg font-bold text-white">{activeItem.title}</h3>
+              <h3 className="font-sans text-base sm:text-lg font-bold text-white">{activeItem.title}</h3>
               {activeItem.subtitle && (
                 <p className="mt-0.5 font-sans text-xs text-zinc-400">{activeItem.subtitle}</p>
+              )}
+
+              {projects.length > 1 && (
+                <div className="mt-4 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex((lightboxIndex - 1 + projects.length) % projects.length)}
+                    aria-label="Previous project"
+                    className="sm:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-[#ff4b1e] active:scale-95 text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    ←
+                  </button>
+                  <span className="font-sans text-xs font-semibold text-zinc-400 tracking-wider">
+                    {lightboxIndex + 1} / {projects.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex((lightboxIndex + 1) % projects.length)}
+                    aria-label="Next project"
+                    className="sm:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-[#ff4b1e] active:scale-95 text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    →
+                  </button>
+                </div>
               )}
             </div>
           </div>
