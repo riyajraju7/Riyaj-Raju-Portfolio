@@ -48,24 +48,15 @@ export default function ProjectDetailPage({
       onMouseMove={handleSectionPointerMove}
       onMouseLeave={handleSectionPointerLeave}
     >
-      {/* Interactive Studio Background */}
+      {/* Minimal Studio Background */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <div className="bg-artboard-dots absolute inset-0 opacity-85" />
+        <div className="bg-artboard-dots absolute inset-0 opacity-75" />
         <div className="interactive-spotlight absolute inset-0" />
-        <div className="absolute -top-20 right-[8%] w-[340px] h-[340px] rounded-full bg-[#ff4b1e]/[0.13] blur-[95px] animate-pulseSoft" />
+        <div className="absolute -top-20 right-[8%] w-[340px] h-[340px] rounded-full bg-[#ff4b1e]/[0.08] blur-[105px] animate-pulseSoft" />
         <div
-          className="absolute bottom-10 left-[4%] w-[280px] h-[280px] rounded-full bg-[#ff4b1e]/[0.1] blur-[90px] animate-pulseSoft"
+          className="absolute bottom-10 left-[4%] w-[280px] h-[280px] rounded-full bg-[#ff4b1e]/[0.06] blur-[100px] animate-pulseSoft"
           style={{ animationDelay: '1.8s' }}
         />
-
-        <div className="parallax-lg hidden sm:block absolute top-16 right-[18%]">
-          <svg viewBox="0 0 32 32" fill="none" className="w-6 h-6 text-[#ff4b1e]/75 animate-floatSlow">
-            <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="currentColor" />
-          </svg>
-        </div>
-        <div className="parallax-md hidden md:block absolute top-[35%] left-[3%]">
-          <div className="w-7 h-7 rounded-full border-2 border-black/30 animate-floatReverse" />
-        </div>
       </div>
 
       <div className="max-w-[1080px] w-full mx-auto relative z-10">
@@ -146,11 +137,11 @@ export default function ProjectDetailPage({
                   }
                 }}
                 aria-label={`View ${item.title} full size`}
-                style={{ animationDelay: `${Math.min(idx * 60, 420)}ms` }}
-                className="group break-inside-avoid mb-5 sm:mb-6 inline-block w-full bg-white rounded-[16px] sm:rounded-[18px] p-3 sm:p-3.5 border border-black/[0.06] shadow-[0_10px_28px_rgba(0,0,0,0.06)] cursor-pointer outline-none transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#ff4b1e]/45 hover:shadow-[0_20px_44px_rgba(255,75,30,0.16),0_10px_22px_rgba(0,0,0,0.08)] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[#ff4b1e] animate-projectFadeUp"
+                style={{ animationDelay: `${Math.min(idx * 50, 360)}ms` }}
+                className="group break-inside-avoid mb-5 sm:mb-6 inline-block w-full bg-white rounded-[16px] p-3 border border-black/[0.06] shadow-[0_6px_24px_rgba(0,0,0,0.04)] cursor-pointer outline-none transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#ff4b1e]/40 hover:shadow-[0_18px_40px_rgba(255,75,30,0.12),0_8px_20px_rgba(0,0,0,0.06)] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[#ff4b1e] animate-projectFadeUp"
               >
                 {/* Natural Image Frame: Zero cropping, adapts to original photo aspect ratio */}
-                <div className="relative w-full rounded-[12px] overflow-hidden bg-[#f4f4f6] border border-black/[0.08] transition-colors duration-300 group-hover:border-[#ff4b1e]/50">
+                <div className="relative w-full rounded-[11px] overflow-hidden bg-[#f4f4f6] border border-black/[0.05] transition-colors duration-300 group-hover:border-[#ff4b1e]/35">
                   {item.image && (
                     <img
                       src={item.image}
@@ -159,17 +150,6 @@ export default function ProjectDetailPage({
                       loading="lazy"
                     />
                   )}
-                  <span
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/75 text-white backdrop-blur-sm inline-flex items-center justify-center opacity-0 scale-90 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100"
-                    aria-hidden="true"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <polyline points="9 21 3 21 3 15"></polyline>
-                      <line x1="21" y1="3" x2="14" y2="10"></line>
-                      <line x1="3" y1="21" x2="10" y2="14"></line>
-                    </svg>
-                  </span>
                 </div>
 
                 {/* Card Footer */}
@@ -278,7 +258,7 @@ export default function ProjectDetailPage({
       {/* Lightbox Modal for Full-Resolution Inspection */}
       {activeItem && (
         <div
-          className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 md:p-8 animate-modalBackdropFade"
+          className="fixed inset-0 z-[120] bg-[#08080a]/92 backdrop-blur-xl flex items-center justify-center p-4 md:p-8 animate-modalBackdropFade"
           onClick={() => setLightboxIndex(null)}
           role="dialog"
           aria-modal="true"

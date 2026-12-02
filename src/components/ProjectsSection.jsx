@@ -148,7 +148,7 @@ function ProjectHangingCard({ category, onSelect, compact = false }) {
         {/* Bottom Action Row */}
         <div className={`flex items-center justify-between ${compact ? 'mt-2.5 sm:mt-3.5' : 'mt-3.5 sm:mt-4'}`}>
           <span className="font-sans text-[0.68rem] sm:text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#80808a] opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
-            Explore
+            {category.projects?.length > 0 ? `${category.projects.length} works` : 'Explore'}
           </span>
 
           <span
@@ -179,62 +179,15 @@ export default function ProjectsSection({ data, onSelectCategory }) {
       onMouseMove={handleSectionPointerMove}
       onMouseLeave={handleSectionPointerLeave}
     >
-      {/* Interactive Animated Background Elements (Matching Hero, Services & About) */}
+      {/* Minimal Studio Background */}
       <div className="projects-bg-layer absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        {/* Studio Artboard Dot Matrix */}
-        <div className="bg-artboard-dots absolute inset-0 opacity-85" />
-
-        {/* Interactive Cursor Spotlight */}
+        <div className="bg-artboard-dots absolute inset-0 opacity-75" />
         <div className="interactive-spotlight absolute inset-0" />
-
-        {/* Soft Breathing Ambient Orange Glows */}
-        <div className="absolute -top-16 left-[8%] w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full bg-[#ff4b1e]/[0.12] blur-[95px] animate-pulseSoft" />
+        <div className="absolute -top-16 left-[8%] w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full bg-[#ff4b1e]/[0.08] blur-[105px] animate-pulseSoft" />
         <div
-          className="absolute -bottom-20 right-[6%] w-[280px] h-[280px] md:w-[380px] md:h-[380px] rounded-full bg-[#ff4b1e]/[0.11] blur-[95px] animate-pulseSoft"
+          className="absolute -bottom-20 right-[6%] w-[280px] h-[280px] md:w-[380px] md:h-[380px] rounded-full bg-[#ff4b1e]/[0.07] blur-[105px] animate-pulseSoft"
           style={{ animationDelay: '2.1s' }}
         />
-
-        {/* Top-Left Floating 4-Point Sparkle */}
-        <div className="parallax-lg hidden sm:block absolute top-14 left-[12%]">
-          <svg viewBox="0 0 32 32" fill="none" className="w-6 h-6 text-[#ff4b1e]/75 animate-floatSlow">
-            <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="currentColor" />
-          </svg>
-        </div>
-
-        {/* Top-Right Rotating Dashed Orbital Accent */}
-        <div className="parallax-md hidden md:block absolute top-10 right-[8%] w-[112px] h-[112px] opacity-90">
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full animate-spinSlow">
-            <circle cx="50" cy="50" r="40" stroke="#121214" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="6 7" />
-            <circle cx="50" cy="50" r="24" stroke="#ff4b1e" strokeOpacity="0.55" strokeWidth="1.6" strokeDasharray="18 42" strokeLinecap="round" />
-            <circle cx="50" cy="10" r="3.5" fill="#ff4b1e" fillOpacity="0.85" />
-          </svg>
-        </div>
-
-        {/* Left Margin Hollow Ring & Crosshair */}
-        <div className="parallax-sm hidden md:block absolute top-[48%] left-[3.5%]">
-          <div className="w-7 h-7 rounded-full border-2 border-[#ff4b1e]/55 animate-floatReverse" />
-        </div>
-        <div className="parallax-md hidden lg:block absolute bottom-[18%] right-[4%]">
-          <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-black/40 animate-floatSlow">
-            <path d="M12 3V21M3 12H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </div>
-
-        {/* Bottom-Left Flowing Vector Bezier Path */}
-        <div className="parallax-sm hidden md:block absolute bottom-6 left-[3%] w-[260px]">
-          <svg viewBox="0 0 260 120" fill="none" className="w-full h-auto opacity-90">
-            <path
-              d="M8 95C62 28 135 112 205 46C226 26 242 28 252 16"
-              stroke="#121214"
-              strokeOpacity="0.28"
-              strokeWidth="1.6"
-              strokeDasharray="6 8"
-              className="animate-dashFlow"
-            />
-            <rect x="201" y="42" width="7" height="7" fill="#ff4b1e" fillOpacity="0.8" />
-            <circle cx="62" cy="58" r="4" fill="#121214" fillOpacity="0.35" />
-          </svg>
-        </div>
       </div>
 
       <div className="projects-container max-w-[1080px] w-full mx-auto relative z-10 flex flex-col items-center">

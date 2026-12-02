@@ -13,7 +13,7 @@ export default function Hero({ data, onHireClick }) {
 
   return (
     <section
-      className="hero-section relative w-full flex flex-col justify-end overflow-hidden lg:min-h-[calc(100vh-90px)]"
+      className="hero-section relative w-full flex flex-col justify-end overflow-hidden lg:min-h-[calc(100vh-86px)]"
       id="home"
       onMouseMove={handleSectionPointerMove}
       onMouseLeave={handleSectionPointerLeave}
@@ -38,21 +38,9 @@ export default function Hero({ data, onHireClick }) {
           <img
             src={personal.images?.orbitRing || '/hero-orbit.png'}
             alt=""
-            className="w-full h-full object-contain select-none animate-spinSlow"
+            className="w-full h-full object-contain select-none animate-spinSlow opacity-90"
             style={{ animationDuration: '34s' }}
           />
-        </div>
-
-        {/* Subtle Floating Sparkles in Open Corners */}
-        <div className="parallax-lg hidden md:block absolute top-[10%] left-[23%]">
-          <svg viewBox="0 0 32 32" fill="none" className="w-5 h-5 text-[#ff4b1e]/55 animate-floatSlow">
-            <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="currentColor" />
-          </svg>
-        </div>
-        <div className="parallax-sm hidden md:block absolute top-[11%] right-[22%]">
-          <svg viewBox="0 0 32 32" fill="none" className="w-5 h-5 text-[#ff4b1e]/55 animate-floatReverse">
-            <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="currentColor" />
-          </svg>
         </div>
       </div>
 

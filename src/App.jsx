@@ -116,7 +116,7 @@ export default function App() {
       />
 
       {/* Main Pages Content */}
-      <main className="flex-1">
+      <main className="flex-1 pt-[74px] sm:pt-[86px]">
         {activeCategory ? (
           <ProjectDetailPage
             category={activeCategory}

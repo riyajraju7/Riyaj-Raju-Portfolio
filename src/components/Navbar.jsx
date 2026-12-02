@@ -2,7 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 
 export default function Navbar({ navigation, activeHref = '#home', onContactClick, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -31,10 +41,14 @@ export default function Navbar({ navigation, activeHref = '#home', onContactClic
   return (
     <header
       ref={headerRef}
-      className="navbar-wrapper sticky top-3 sm:top-[1.2rem] w-full max-w-[1060px] mx-auto mt-3 sm:mt-[1.4rem] px-3.5 sm:px-6 z-50 shrink-0 animate-navSlideDown"
+      className="navbar-wrapper fixed top-3 sm:top-4 left-0 right-0 w-full max-w-[1060px] mx-auto px-3.5 sm:px-6 z-50 pointer-events-none animate-navSlideDown"
     >
       <nav
-        className="navbar-capsule flex items-center justify-between py-2 pr-2.5 pl-4 sm:py-[0.55rem] sm:pr-[0.65rem] sm:pl-[1.4rem] bg-white/90 backdrop-blur-[16px] border-[1.2px] border-[#ff4b1e]/45 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#ff4b1e] hover:shadow-[0_12px_35px_rgba(255,75,30,0.15)] hover:-translate-y-[1px]"
+        className={`navbar-capsule pointer-events-auto flex items-center justify-between py-2 pr-2.5 pl-4 sm:py-[0.55rem] sm:pr-[0.65rem] sm:pl-[1.4rem] rounded-full border backdrop-blur-2xl backdrop-saturate-[180%] transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#ff4b1e]/55 hover:shadow-[0_14px_40px_rgba(255,75,30,0.14)] hover:-translate-y-[1px] ${
+          scrolled
+            ? 'bg-gradient-to-r from-white/65 via-[#fff4ef]/70 to-white/65 border-black/[0.09] shadow-[0_14px_40px_rgba(18,18,20,0.10),inset_0_1px_0_rgba(255,255,255,0.85)]'
+            : 'bg-white/75 border-black/[0.08] shadow-[0_8px_28px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.85)]'
+        }`}
         aria-label="Main Navigation"
       >
         {/* Brand Logo (Asset 3: Orange Circle with Stylized R + Riyaj) */}
@@ -99,7 +113,7 @@ export default function Navbar({ navigation, activeHref = '#home', onContactClic
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="mobile-nav-drawer flex md:hidden flex-col gap-3 mt-2.5 p-4 bg-white/95 backdrop-blur-xl rounded-[22px] border border-[#ff4b1e]/60 shadow-[0_20px_50px_rgba(0,0,0,0.14)] animate-slideDown">
+        <div className="mobile-nav-drawer pointer-events-auto flex md:hidden flex-col gap-3 mt-2.5 p-4 bg-gradient-to-b from-white/85 to-[#fff5f1]/85 backdrop-blur-2xl backdrop-saturate-[180%] rounded-[22px] border border-[#ff4b1e]/55 shadow-[0_20px_50px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.85)] animate-slideDown">
           <ul className="mobile-drawer-links flex flex-col gap-1">
             {navigation.links.map((link, idx) => {
               const isActive = activeHref ? activeHref === link.href : link.active;
@@ -111,7 +125,7 @@ export default function Navbar({ navigation, activeHref = '#home', onContactClic
                       setMobileMenuOpen(false);
                       handleLinkClick(link);
                     }}
-                    className={`mobile-drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[1rem] font-semibold transition-all duration-200 hover:bg-[#ff4b1e]/8 hover:text-[#ff4b1e] ${isActive ? 'active text-[#ff4b1e] bg-[#ff4b1e]/10' : 'text-[#121214]'}`}
+                    className={`mobile-drawer-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[1rem] font-semibold transition-all duration-200 hover:bg-[#ff4b1e]/10 hover:text-[#ff4b1e] ${isActive ? 'active text-[#ff4b1e] bg-[#ff4b1e]/12' : 'text-[#121214]'}`}
                   >
                     <span>{link.name}</span>
                     {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#ff4b1e]" aria-hidden="true" />}

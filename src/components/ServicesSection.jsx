@@ -17,70 +17,15 @@ export default function ServicesSection({ data, onServiceAction }) {
       onMouseMove={handleSectionPointerMove}
       onMouseLeave={handleSectionPointerLeave}
     >
-      {/* Interactive Animated Background Elements */}
+      {/* Minimal Studio Background */}
       <div className="services-bg-layer absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        {/* Studio Artboard Dot Matrix */}
-        <div className="bg-artboard-dots absolute inset-0 opacity-85" />
-
-        {/* Interactive Cursor Spotlight */}
+        <div className="bg-artboard-dots absolute inset-0 opacity-75" />
         <div className="interactive-spotlight absolute inset-0" />
-
-        {/* Soft Breathing Orange Ambient Orbs */}
-        <div className="absolute -top-20 -right-16 w-[340px] h-[340px] md:w-[460px] md:h-[460px] rounded-full bg-[#ff4b1e]/[0.13] blur-[90px] animate-pulseSoft" />
+        <div className="absolute -top-24 -right-20 w-[340px] h-[340px] md:w-[460px] md:h-[460px] rounded-full bg-[#ff4b1e]/[0.08] blur-[105px] animate-pulseSoft" />
         <div
-          className="absolute -bottom-24 -left-20 w-[320px] h-[320px] md:w-[420px] md:h-[420px] rounded-full bg-[#ff4b1e]/[0.1] blur-[95px] animate-pulseSoft"
+          className="absolute -bottom-24 -left-20 w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full bg-[#ff4b1e]/[0.06] blur-[105px] animate-pulseSoft"
           style={{ animationDelay: '2.2s' }}
         />
-
-        {/* Top-Right Rotating Orbital Rings with Parallax */}
-        <div className="parallax-md absolute top-8 right-[5%] md:right-[9%] w-[150px] h-[150px] md:w-[220px] md:h-[220px] opacity-95">
-          <svg viewBox="0 0 200 200" fill="none" className="w-full h-full animate-spinSlow">
-            <circle cx="100" cy="100" r="88" stroke="#121214" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="6 8" />
-            <circle cx="100" cy="100" r="64" stroke="#ff4b1e" strokeOpacity="0.58" strokeWidth="2" strokeDasharray="44 150" strokeLinecap="round" />
-          </svg>
-          <svg viewBox="0 0 200 200" fill="none" className="w-full h-full absolute inset-0 animate-spinSlowReverse">
-            <circle cx="100" cy="100" r="42" stroke="#121214" strokeOpacity="0.26" strokeWidth="1.4" strokeDasharray="24 85" strokeLinecap="round" />
-            <circle cx="100" cy="12" r="5" fill="#ff4b1e" fillOpacity="0.85" />
-          </svg>
-        </div>
-
-        {/* Floating 4-Point Sparkle near Header */}
-        <div className="parallax-lg hidden sm:block absolute top-[18%] right-[24%]">
-          <svg viewBox="0 0 32 32" fill="none" className="w-7 h-7 text-[#ff4b1e]/80 animate-floatSlow">
-            <path d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z" fill="currentColor" />
-          </svg>
-        </div>
-
-        {/* Left Margin Floating Hollow Circle, Triangle & Crosshair */}
-        <div className="parallax-sm hidden md:block absolute top-[38%] left-[3.5%]">
-          <div className="w-8 h-8 rounded-full border-2 border-[#ff4b1e]/60 animate-floatReverse" />
-        </div>
-        <div className="parallax-lg hidden md:block absolute top-[55%] left-[5%]">
-          <svg viewBox="0 0 32 32" fill="none" className="w-6 h-6 text-[#121214]/35 animate-floatSlow">
-            <polygon points="16,4 28,26 4,26" stroke="currentColor" strokeWidth="2" fill="none" />
-          </svg>
-        </div>
-        <div className="parallax-md hidden md:block absolute top-[72%] left-[4%]">
-          <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-black/40 animate-floatSlow">
-            <path d="M12 3V21M3 12H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </div>
-
-        {/* Bottom-Right Flowing Vector Curve */}
-        <div className="parallax-sm absolute -bottom-2 right-0 w-[260px] md:w-[380px]">
-          <svg viewBox="0 0 360 160" fill="none" className="w-full h-auto opacity-95">
-            <path
-              d="M10 135C85 45 170 155 250 75C295 30 330 45 352 22"
-              stroke="#ff4b1e"
-              strokeOpacity="0.52"
-              strokeWidth="2"
-              strokeDasharray="7 9"
-              className="animate-dashFlow"
-            />
-            <rect x="246" y="71" width="8" height="8" fill="#ff4b1e" fillOpacity="0.8" />
-            <circle cx="85" cy="95" r="4.5" fill="#121214" fillOpacity="0.4" />
-          </svg>
-        </div>
       </div>
 
       <div className="services-container max-w-[1040px] w-full mx-auto relative z-10">
@@ -107,8 +52,8 @@ export default function ServicesSection({ data, onServiceAction }) {
               <div
                 key={service.id}
                 className={`service-card group w-full rounded-[16px] md:rounded-2xl overflow-hidden border cursor-pointer select-none outline-none transition-[background-color,border-radius,border-color,box-shadow,transform] duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${isExpanded
-                  ? 'is-expanded bg-black text-white rounded-[18px] md:rounded-[20px] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.22)] cursor-default'
-                  : 'bg-[#d8d8dc] text-[#121214] border-black/[0.04] hover:bg-[#ceced5] hover:translate-x-[6px] hover:scale-[1.005] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-[#ff4b1e]/25 active:scale-[0.99] focus-visible:bg-[#ceced5]'
+                  ? 'is-expanded bg-[#0c0c0e] text-white rounded-[18px] md:rounded-[20px] border-white/[0.08] shadow-[0_22px_54px_rgba(0,0,0,0.2)] cursor-default'
+                  : 'bg-white/85 backdrop-blur-sm text-[#121214] border-black/[0.06] shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:bg-white hover:translate-x-1 hover:shadow-[0_10px_28px_rgba(0,0,0,0.07)] hover:border-[#ff4b1e]/30 active:scale-[0.99] focus-visible:bg-white'
                   }`}
                 onClick={() => !isExpanded && handleToggle(service.id)}
                 role="tab"
@@ -137,7 +82,7 @@ export default function ServicesSection({ data, onServiceAction }) {
                     type="button"
                     className={`card-action-btn flex items-center justify-center cursor-pointer border-none shrink-0 transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isExpanded
                       ? 'w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#ff4b1e] text-white shadow-[0_6px_20px_rgba(255,75,30,0.4)] hover:scale-115 hover:rotate-45 hover:shadow-[0_8px_26px_rgba(255,75,30,0.65)]'
-                      : 'w-8 h-8 md:w-9 md:h-9 rounded-full bg-white text-[#121214] shadow-[0_2px_8px_rgba(0,0,0,0.08)] group-hover:bg-[#ff4b1e] group-hover:text-white group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_6px_18px_rgba(255,75,30,0.4)]'
+                      : 'w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#f2f2f4] text-[#121214] group-hover:bg-[#ff4b1e] group-hover:text-white group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_6px_18px_rgba(255,75,30,0.4)]'
                       }`}
                     onClick={(e) => {
                       e.stopPropagation();

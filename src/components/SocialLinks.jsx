@@ -41,7 +41,7 @@ export default function SocialLinks({ socials = [], direction = 'col' }) {
           rel="noopener noreferrer"
           aria-label={item.name}
           title={item.name}
-          className="w-7 h-7 rounded-full border-[1.35px] border-[#121214]/85 text-[#121214] bg-white/40 backdrop-blur-[4px] inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:border-[#ff4b1e] hover:bg-[#ff4b1e] hover:text-white hover:scale-110 hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(255,75,30,0.32)]"
+          className="w-9 h-9 lg:w-7 lg:h-7 rounded-full border-[1.35px] border-[#121214]/85 text-[#121214] bg-white/55 backdrop-blur-[6px] inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:border-[#ff4b1e] hover:bg-[#ff4b1e] hover:text-white hover:scale-110 hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(255,75,30,0.32)] active:scale-95"
         >
           {SOCIAL_ICONS[item.id] || item.name[0]}
         </a>
