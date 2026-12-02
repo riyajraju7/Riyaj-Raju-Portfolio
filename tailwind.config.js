@@ -122,6 +122,14 @@ export default {
           '0%': { strokeDashoffset: '0' },
           '100%': { strokeDashoffset: '-120' },
         },
+        pendulumSway: {
+          '0%, 100%': { transform: 'rotate(-0.85deg)' },
+          '50%': { transform: 'rotate(0.85deg)' },
+        },
+        projectFadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(22px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         navSlideDown: 'navSlideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
@@ -141,6 +149,8 @@ export default {
         spinSlowReverse: 'spinSlowReverse 28s linear infinite',
         pulseSoft: 'pulseSoft 4.5s ease-in-out infinite',
         dashFlow: 'dashFlow 8s linear infinite',
+        pendulumSway: 'pendulumSway 5.5s ease-in-out infinite',
+        projectFadeUp: 'projectFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

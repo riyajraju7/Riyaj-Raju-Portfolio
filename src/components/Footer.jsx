@@ -25,11 +25,17 @@ const FOOTER_SOCIAL_ICONS = {
   ),
 };
 
-export default function Footer({ data, navigation, socials = [], portfolioLink, onContactClick }) {
+export default function Footer({ data, navigation, socials = [], portfolioLink, onContactClick, onNavigate }) {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLinkClick = (link) => {
+    if (onNavigate && link?.href?.startsWith('#')) {
+      onNavigate(link.href);
+    }
   };
 
   return (
@@ -104,7 +110,7 @@ export default function Footer({ data, navigation, socials = [], portfolioLink, 
         {/* Middle Bar: Brand, Minimal Nav, Socials + Back to Top */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           {/* Brand Wordmark */}
-          <a href="#home" className="group inline-flex items-baseline gap-2.5 select-none">
+          <a href="#home" onClick={() => handleLinkClick({ href: '#home' })} className="group inline-flex items-baseline gap-2.5 select-none">
             <span className="font-bageba text-[1.75rem] leading-none tracking-[0.04em] text-white transition-colors duration-200 group-hover:text-[#ff4b1e]">
               {navigation?.logoText || 'Riyaj'}<span className="text-[#ff4b1e]">.</span>
             </span>
@@ -119,6 +125,7 @@ export default function Footer({ data, navigation, socials = [], portfolioLink, 
               <li key={idx}>
                 <a
                   href={link.href}
+                  onClick={() => handleLinkClick(link)}
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
                   className="text-sm font-medium text-zinc-400 hover:text-[#ff4b1e] transition-colors duration-200"

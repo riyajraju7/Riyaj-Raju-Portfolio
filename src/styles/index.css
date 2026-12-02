@@ -434,6 +434,40 @@
   }
 }
 
+@keyframes pendulumSway {
+  0%,
+  100% {
+    transform: rotate(-0.85deg);
+  }
+
+  50% {
+    transform: rotate(0.85deg);
+  }
+}
+
+@keyframes projectFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-hanging-item {
+  transform-origin: 50% 0%;
+  animation: pendulumSway 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.project-hanging-item:hover,
+.project-hanging-item:focus-within {
+  animation-play-state: paused;
+}
+
 @keyframes beamSlideLeft {
   0% {
     transform: translateX(110%);
@@ -476,6 +510,7 @@
   .animate-spinSlowReverse,
   .animate-pulseSoft,
   .animate-dashFlow,
+  .project-hanging-item,
   .divider-beam-left,
   .divider-beam-right,
   .parallax-sm,
